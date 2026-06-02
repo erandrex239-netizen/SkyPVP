@@ -1,0 +1,111 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-glow: var(--sky-glow);
+  --color-cloud: var(--cloud);
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Sky theme */
+  --background: oklch(0.98 0.02 230);
+  --foreground: oklch(0.22 0.08 245);
+
+  --sky-deep: oklch(0.55 0.18 240);
+  --sky-glow: oklch(0.78 0.14 220);
+  --cloud: oklch(0.97 0.015 220);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.08 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.08 245);
+
+  --primary: oklch(0.6 0.2 240);
+  --primary-foreground: oklch(0.99 0.005 240);
+
+  --secondary: oklch(0.93 0.04 220);
+  --secondary-foreground: oklch(0.3 0.12 245);
+
+  --muted: oklch(0.95 0.02 225);
+  --muted-foreground: oklch(0.5 0.05 240);
+
+  --accent: oklch(0.85 0.12 215);
+  --accent-foreground: oklch(0.25 0.1 245);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.88 0.04 225);
+  --input: oklch(0.92 0.03 225);
+  --ring: oklch(0.6 0.2 240);
+
+  --gradient-sky: linear-gradient(180deg, oklch(0.85 0.13 230) 0%, oklch(0.92 0.07 220) 60%, oklch(0.98 0.02 230) 100%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.6 0.2 240), oklch(0.78 0.14 220));
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.78 0.14 220) 0%, oklch(0.92 0.07 220) 50%, oklch(0.98 0.02 230) 100%);
+
+  --shadow-sky: 0 20px 60px -20px oklch(0.55 0.18 240 / 0.35);
+  --shadow-glow: 0 0 40px oklch(0.78 0.14 220 / 0.55);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: var(--gradient-sky); color: var(--color-foreground); min-height: 100vh; }
+  body { font-family: var(--font-display); }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-primary-gradient { background: var(--gradient-primary); }
+  .shadow-sky { box-shadow: var(--shadow-sky); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cloud-card {
+    background: color-mix(in oklab, white 75%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in oklab, var(--sky-deep) 10%, transparent);
+    border-radius: var(--radius-lg);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
